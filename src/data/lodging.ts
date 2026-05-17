@@ -61,22 +61,23 @@ export const lodging: Lodging[] = [
     notes: 'Eclipse-viewing base. The 8 travelers on UX 6079 land at PMI 18:25; arrival at the cottage will be ~19:30–20:00.',
   },
 
-  // Aug 9–11 · Ibiza side trip (Hykers only) ─── placeholder, not booked yet
+  // Aug 9–11 · Ibiza side trip (Hykers only)
   {
     id: 'lodging-ibiza',
-    name: 'Ibiza hotel (TBD)',
-    kind: 'Hotel · placeholder',
-    address: 'Ibiza, Spain',
-    mapQuery: 'Ibiza, Spain',
-    coords: [38.9089, 1.4321],
+    name: 'Argos Hotel',
+    kind: 'Hotel · 4 stars',
+    address: 'C/ La Mola s/n, Talamanca, 07800 Ibiza, Spain',
+    mapQuery: 'Argos Hotel, Talamanca, Ibiza',
+    coords: [38.9136, 1.4498],
+    confirmation: 'H-2WP8JXWM8S85',
     checkInDate: '2026-08-09',
-    checkInTime: '23:30',
+    checkInTime: '21:00',
     checkOutDate: '2026-08-11',
     checkOutTime: '11:00',
     guests: ['David', 'Kit'],
     families: ['hykers'],
-    status: 'needs-action',
-    notes: 'Two-night side trip from Mallorca. The Mallorca cottage is still booked for the Hykers across this window — pick which lodging makes sense.',
+    status: 'booked',
+    notes: 'Two-night side trip from Mallorca. The Mallorca cottage is still booked for the Hykers across this window — they\'re paying for both, just sleeping in Ibiza.',
   },
 
   // Aug 14–16 · Madrid return leg (Sorianos + Hykers)
