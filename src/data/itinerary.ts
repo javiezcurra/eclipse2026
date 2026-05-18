@@ -68,18 +68,18 @@ export const itinerary: ItineraryEvent[] = [
     status: 'needs-action',
   },
 
-  // ─── Madrid → Salamanca train ── PLACEHOLDER, not booked yet ────────────
+  // ─── Madrid → Salamanca · Renfe ALVIA (booked, conf VY9FNY) ─────────────
   {
     id: 'evt-train-mad-sal',
     date: '2026-08-06',
-    startTime: '12:00',
-    endTime: '13:35',
+    startTime: '12:39',
+    endTime: '14:14',
     type: 'transport',
-    title: 'Train: Madrid → Salamanca',
-    location: 'Madrid Chamartín → Salamanca',
-    details: 'Placeholder timing — book Renfe sailing once dates are confirmed (~1h 35m).',
+    title: 'Train: Madrid → Salamanca (Renfe ALVIA)',
+    location: 'Madrid Chamartín-Clara Campoamor → Salamanca',
+    details: '7 tickets, Estándar class. Renfe locator: VY9FNY.',
     families: ['sorianos', 'hykers', 'dev-kev'],
-    status: 'needs-action',
+    status: 'booked',
   },
 
   // ─── Salamanca · Aug 6–9 (Sorianos + Hykers + Dev-Kev) ───────────────────
@@ -106,18 +106,18 @@ export const itinerary: ItineraryEvent[] = [
     refId: 'lodging-salamanca',
   },
 
-  // ─── Salamanca → Madrid train ── PLACEHOLDER, not booked yet ────────────
+  // ─── Salamanca → Madrid · Renfe ALVIA (booked, conf VY9FNY) ─────────────
   {
     id: 'evt-train-sal-mad',
     date: '2026-08-09',
-    startTime: '13:00',
-    endTime: '14:35',
+    startTime: '08:25',
+    endTime: '10:00',
     type: 'transport',
-    title: 'Train: Salamanca → Madrid',
-    location: 'Salamanca → Madrid Chamartín',
-    details: 'Placeholder timing — must land in Madrid in time for UX 6079 (departs 17:05).',
+    title: 'Train: Salamanca → Madrid (Renfe ALVIA)',
+    location: 'Salamanca → Madrid Chamartín-Clara Campoamor',
+    details: '7 tickets, Estándar class. Renfe locator: VY9FNY. Plenty of buffer before UX 6079 to PMI (17:05).',
     families: ['sorianos', 'hykers', 'dev-kev'],
-    status: 'needs-action',
+    status: 'booked',
   },
 
   // ─── Vani · Atlanta → Palma de Mallorca ── PLACEHOLDER ──────────────────
@@ -192,11 +192,11 @@ export const itinerary: ItineraryEvent[] = [
     date: '2026-08-09',
     startTime: '19:00',
     type: 'car-rental',
-    title: 'Sorianos: pick up rental car',
+    title: 'Sorianos: pick up Enterprise rental',
     location: 'PMI airport',
-    details: 'Group car for Sorianos + everyone else without their own ride (Hykers, Gemma, Vani). Size accordingly.',
     families: ['sorianos'],
-    status: 'needs-action',
+    status: 'booked',
+    refId: 'sorianos-rental',
   },
   {
     id: 'evt-car-devkev-own',
@@ -303,10 +303,11 @@ export const itinerary: ItineraryEvent[] = [
     date: '2026-08-14',
     startTime: '15:00',
     type: 'car-rental',
-    title: 'Sorianos: return rental car',
+    title: 'Sorianos: return Enterprise rental',
     location: 'PMI airport',
     families: ['sorianos'],
-    status: 'needs-action',
+    status: 'booked',
+    refId: 'sorianos-rental',
   },
   {
     id: 'evt-car-devkev-dropoff',
