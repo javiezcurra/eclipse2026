@@ -1,19 +1,21 @@
 ---
-import type { ItineraryEvent, Flight, Lodging } from '../data/types';
+import type { ItineraryEvent, Flight, Lodging, CarRental } from '../data/types';
 import { familyById, familyColorClasses } from '../data/families';
 import EventTypeIcon from './EventTypeIcon.astro';
 import FamilyChips from './FamilyChips.astro';
 import StatusBadge from './StatusBadge.astro';
 import FlightModal from './FlightModal.astro';
 import LodgingModal from './LodgingModal.astro';
+import CarRentalModal from './CarRentalModal.astro';
 import { url } from '../lib/url';
 
 interface Props {
   event: ItineraryEvent;
   flight?: Flight;
   lodging?: Lodging;
+  car?: CarRental;
 }
-const { event, flight, lodging } = Astro.props;
+const { event, flight, lodging, car } = Astro.props;
 
 const accentColor = event.families[0] ? familyById(event.families[0])?.color : undefined;
 const accent = accentColor ? familyColorClasses[accentColor] : null;
@@ -28,9 +30,10 @@ const mapUrl = event.mapQuery
 
 const isClickableFlight = event.type === 'flight' && !!flight;
 const isClickableLodging = (event.type === 'lodging-checkin' || event.type === 'lodging-checkout') && !!lodging;
+const isClickableCar = event.type === 'car-rental' && !!car;
 const isClickableEclipse = event.type === 'eclipse';
-const isClickable = isClickableFlight || isClickableLodging || isClickableEclipse;
-const modalId = (isClickableFlight || isClickableLodging) ? `modal-${event.id}` : null;
+const isClickable = isClickableFlight || isClickableLodging || isClickableCar || isClickableEclipse;
+const modalId = (isClickableFlight || isClickableLodging || isClickableCar) ? `modal-${event.id}` : null;
 const eclipseHref = isClickableEclipse ? url('eclipse') : null;
 
 // Compute nights for lodging summary line
@@ -103,6 +106,12 @@ const cardClasses = [
             {!lodging.host && lodging.kind && <> · {lodging.kind}</>}
           </p>
         )}
+        {car && (
+          <p class="mt-2 text-left text-xs text-fg-subtle">
+            {car.provider}
+            {car.vehicleModel && <> · {car.vehicleModel}</>}
+          </p>
+        )}
         <div class="mt-3 flex items-end justify-between gap-2">
           <FamilyChips ids={event.families} />
           <span class="inline-flex items-center gap-1 text-[11px] font-medium text-fg-muted">
@@ -134,5 +143,6 @@ const cardClasses = [
 
     {isClickableFlight && flight && modalId && <FlightModal flight={flight} modalId={modalId} />}
     {isClickableLodging && lodging && modalId && <LodgingModal lodging={lodging} modalId={modalId} />}
+    {isClickableCar && car && modalId && <CarRentalModal rental={car} modalId={modalId} />}
   </div>
 </article>

@@ -129,3 +129,28 @@ export interface Contact {
   website?: string;
   notes?: string;
 }
+
+export interface CarRental {
+  id: string;
+  provider: string;            // e.g. "Enterprise"
+  vehicleClass?: string;       // e.g. "Luxury car"
+  vehicleModel?: string;       // e.g. "Opel Vivaro or similar"
+  confirmation?: string;
+  driver?: string;
+  phone?: string;
+  /** [latitude, longitude] for the map page. Skip the pin if undefined. */
+  coords?: [number, number];
+  pickupLocationName: string;
+  pickupLocationAddress?: string;
+  /** Optional Google Maps query string; falls back to address/name. */
+  mapQuery?: string;
+  pickupDate: string;
+  pickupTime: string;
+  dropoffDate: string;
+  dropoffTime: string;
+  /** Defaults to pickupLocationName when not specified. */
+  dropoffLocationName?: string;
+  families: FamilyId[];
+  status: EventStatus;
+  notes?: string;
+}

@@ -5,6 +5,7 @@ import { sortedItinerary, itineraryDates } from '../data/itinerary';
 import { families, familyColorClasses } from '../data/families';
 import { flightById } from '../data/flights';
 import { lodgingById } from '../data/lodging';
+import { carById } from '../data/cars';
 
 const events = sortedItinerary();
 const dates = itineraryDates();
@@ -76,6 +77,7 @@ for (const e of events) {
               event={e}
               flight={e.type === 'flight' && e.refId ? flightById(e.refId) : undefined}
               lodging={(e.type === 'lodging-checkin' || e.type === 'lodging-checkout') && e.refId ? lodgingById(e.refId) : undefined}
+              car={e.type === 'car-rental' && e.refId ? carById(e.refId) : undefined}
             />
           ))}
         </div>
