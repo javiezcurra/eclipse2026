@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { sortedUpdates } from '../data/updates';
+import type { UpdateCategory } from '../data/updates';
+
+const entries = sortedUpdates();
+
+function dateHeading(d: string): string {
+  return new Date(`${d}T12:00:00`).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+const categoryIcon: Record<UpdateCategory, string> = {
+  flight: '✈️',
+  lodging: '🏨',
+  transport: '🚆',
+  'car-rental': '🚗',
+  general: '✨',
+};
+
+const categoryLabel: Record<UpdateCategory, string> = {
+  flight: 'Flight',
+  lodging: 'Lodging',
+  transport: 'Transport',
+  'car-rental': 'Car rental',
+  general: 'General',
+};
+---
+
+<Base title="Updates">
+  <header class="mb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-fg-strong sm:text-3xl">Updates</h1>
+    <p class="mt-1 text-sm text-fg-muted">What's changed on the trip site — newest first.</p>
+  </header>
+
+  {entries.length === 0 ? (
+    <p class="rounded-xl border border-dashed border-line-strong p-6 text-center text-sm text-fg-muted">
+      No updates yet.
+    </p>
+  ) : (
+    <div class="space-y-8">
+      {entries.map((entry) => (
+        <section>
+          <header class="mb-3 flex items-baseline justify-between border-b border-line pb-2">
+            <h2 class="text-lg font-semibold text-fg-strong">{dateHeading(entry.date)}</h2>
+            <span class="text-xs text-fg-subtle">{entry.date}</span>
+          </header>
+          <ul class="grid gap-2 sm:grid-cols-2">
+            {entry.items.map((item) => {
+              const cat = item.category;
+              return (
+                <li class="flex items-start gap-3 rounded-xl border border-line bg-card p-3 sm:p-4">
+                  <span aria-hidden="true" class="text-xl leading-none">
+                    {cat ? categoryIcon[cat] : categoryIcon.general}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    {cat && (
+                      <p class="text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
+                        {categoryLabel[cat]}
+                      </p>
+                    )}
+                    <p class="mt-0.5 text-sm text-fg">{item.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
+</Base>
