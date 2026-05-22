@@ -21,6 +21,24 @@ export const cars: CarRental[] = [
     status: 'booked',
     notes: '7-seater van — covers Sorianos plus other travelers without their own car (Hykers when in Mallorca, Gemma, Vani).',
   },
+  {
+    id: 'wheelocks-rental',
+    provider: 'National',
+    vehicleClass: 'Intermediate Auto',
+    vehicleModel: 'Seat Toledo or similar (4-door sedan)',
+    confirmation: '1693529068',
+    coords: [39.5517, 2.7388], // PMI offsite branch — shuttle from terminal
+    pickupLocationName: 'National — Palma de Mallorca Airport (offsite)',
+    pickupLocationAddress: 'Carrer del Canal de Sant Jordi, Llevant Palma',
+    mapQuery: 'National Car Rental, Palma de Mallorca Airport',
+    pickupDate: '2026-08-09',
+    pickupTime: '11:30',
+    dropoffDate: '2026-08-14',
+    dropoffTime: '08:00',
+    families: ['wheelocks'],
+    status: 'booked',
+    notes: 'Includes 2 child seats. Offsite location — shuttle from PMI terminal to the National/Alamo/Enterprise branch.',
+  },
 ];
 
 export function carById(id: string): CarRental | undefined {
