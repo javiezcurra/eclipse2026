@@ -120,18 +120,31 @@ export const itinerary: ItineraryEvent[] = [
     status: 'booked',
   },
 
-  // ─── Vani · Atlanta → Palma de Mallorca ── PLACEHOLDER ──────────────────
+  // ─── Vani · Atlanta → Paris → Palma de Mallorca (booked, conf JOS79P) ───
   {
-    id: 'evt-vani-out',
+    id: 'evt-dl84-out',
     date: '2026-08-08',
     endDate: '2026-08-09',
-    startTime: 'TBD',
+    startTime: '22:10',
+    endTime: '12:15',
     type: 'flight',
-    title: 'Vani: Atlanta → Palma de Mallorca',
-    location: 'ATL → PMI · placeholder',
+    title: 'Vani: Atlanta → Paris (DL 84)',
+    location: 'ATL → CDG · overnight',
     families: ['vani'],
-    status: 'needs-action',
-    refId: 'vani-out',
+    status: 'booked',
+    refId: 'dl84-out',
+  },
+  {
+    id: 'evt-dl8391-out',
+    date: '2026-08-09',
+    startTime: '15:10',
+    endTime: '17:10',
+    type: 'flight',
+    title: 'Vani: Paris → Palma de Mallorca (DL 8391)',
+    location: 'CDG → PMI',
+    families: ['vani'],
+    status: 'booked',
+    refId: 'dl8391-out',
   },
 
   // ─── Wheelocks · Atlanta → Frankfurt → Palma de Mallorca ─────────────────

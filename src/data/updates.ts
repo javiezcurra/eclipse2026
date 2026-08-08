@@ -24,6 +24,7 @@ export const updates: UpdateEntry[] = [
     items: [
       { text: "Added this Updates page (at David's request) — a running feed of changes to the trip site so it's easy to see what's new.", category: 'general' },
       { text: "Wheelocks' rental car in Mallorca (National — Seat Toledo with two child seats)", category: 'car-rental' },
+      { text: "Vani's outbound flights ATL → Paris → PMI (Delta DL 84 / DL 8391)", category: 'flight' },
     ],
   },
   {
