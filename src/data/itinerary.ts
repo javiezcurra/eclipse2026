@@ -359,15 +359,27 @@ export const itinerary: ItineraryEvent[] = [
     refId: 'ux6066-ret',
   },
 
-  // ─── Vani · Palma de Mallorca → Atlanta ── PLACEHOLDER ──────────────────
+  // ─── Vani · Palma de Mallorca → Paris → Atlanta (leg 1 booked, leg 2 TBD) ─
+  {
+    id: 'evt-dl8408-ret',
+    date: '2026-08-14',
+    startTime: '10:55',
+    endTime: '13:05',
+    type: 'flight',
+    title: 'Vani: Palma de Mallorca → Paris (DL 8408)',
+    location: 'PMI → CDG',
+    families: ['vani'],
+    status: 'booked',
+    refId: 'dl8408-ret',
+  },
   {
     id: 'evt-vani-ret',
     date: '2026-08-14',
-    endDate: '2026-08-15',
     startTime: 'TBD',
+    endTime: '19:11',
     type: 'flight',
-    title: 'Vani: Palma de Mallorca → Atlanta',
-    location: 'PMI → ATL · placeholder',
+    title: 'Vani: Paris → Atlanta',
+    location: 'CDG → ATL · leg 2 details TBD',
     families: ['vani'],
     status: 'needs-action',
     refId: 'vani-ret',
